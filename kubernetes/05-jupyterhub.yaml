@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jupyterhub
+  namespace: nexoryx-jupyterhub
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: jupyterhub
+  template:
+    metadata:
+      labels:
+        app: jupyterhub
+    spec:
+      serviceAccountName: default
+      containers:
+      - name: jupyterhub
+        image: jupyterhub/jupyterhub:5.0
+        ports:
+        - containerPort: 8000
+        volumeMounts:
+        - name: config
+          mountPath: /srv/jupyterhub/jupyterhub_config.py
+          subPath: jupyterhub_config.py
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 8000
+          initialDelaySeconds: 20
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8000
+          initialDelaySeconds: 60
+      volumes:
+      - name: config
+        configMap:
+          name: jupyterhub-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: jupyterhub
+  namespace: nexoryx-jupyterhub
+spec:
+  selector:
+    app: jupyterhub
+  ports:
+  - port: 80
+    targetPort: 8000

@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: jupyterhub-config
+  namespace: nexoryx-jupyterhub
+data:
+  jupyterhub_config.py: |
+    c = get_config()
+
+    c.JupyterHub.spawner_class = 'kubespawner.KubeSpawner'
+
+    c.KubeSpawner.namespace = 'nexoryx-jupyterhub'
+
+    c.KubeSpawner.image = 'jupyter/scipy-notebook:latest'
+
+    c.KubeSpawner.cpu_limit = 2
+    c.KubeSpawner.mem_limit = '4G'
+
+    c.JupyterHub.hub_ip = '0.0.0.0'
+
+    c.JupyterHub.db_url = 'postgresql://jupyterhub:CHANGE_ME@postgres:5432/jupyterhub'
