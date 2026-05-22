@@ -1,8 +1,3 @@
-# Architecture
+# Nexoryx_JupyterHub Architecture
 
-Users -> NGINX Ingress -> JupyterHub -> Notebook Pods
-
-Backend:
-- PostgreSQL
-- Redis
-- Spark
+Production-grade infrastructure automation.
